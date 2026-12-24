@@ -1,0 +1,26 @@
+name: CI
+
+# Run on every push, to any branch
+on: push
+
+# The job only needs to read the code
+permissions:
+  contents: read
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest   # a fresh GitHub-hosted VM for each run
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Show run info
+        run: |
+          echo "Triggered by: $GITHUB_EVENT_NAME"
+          echo "Branch:       $GITHUB_REF_NAME"
+          echo "Commit:       $GITHUB_SHA"
+          echo "Runner:       $RUNNER_NAME ($RUNNER_OS)"
+          echo "Hostname:     $(hostname)"
+
+      - name: List the repo files
+        run: ls -la
