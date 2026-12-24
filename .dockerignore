@@ -1,0 +1,4 @@
+# Only send the image what it needs
+*
+!app/
+**/__pycache__/
