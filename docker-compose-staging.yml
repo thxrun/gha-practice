@@ -1,0 +1,6 @@
+services:
+  api:
+    image: ${API_IMAGE:?set API_IMAGE to the image to run}
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
