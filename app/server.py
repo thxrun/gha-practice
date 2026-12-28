@@ -6,12 +6,14 @@ import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 VERSION = os.environ.get("APP_VERSION", "dev")
+# Only remember whether the secret is set. Never return or log its value.
+SECRET_SET = bool(os.environ.get("APP_SECRET"))
 
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/health":
-            self.reply(200, {"status": "ok", "version": VERSION})
+            self.reply(200, {"status": "ok", "version": VERSION, "secret_set": SECRET_SET})
         elif self.path == "/":
             self.reply(200, {"message": "Hello from gha-practice"})
         else:

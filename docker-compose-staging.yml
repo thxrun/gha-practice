@@ -2,5 +2,7 @@ services:
   api:
     image: ${API_IMAGE:?set API_IMAGE to the image to run}
     restart: unless-stopped
+    environment:
+      APP_SECRET: ${APP_SECRET:-}   # optional here; the deploy job requires it
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"       # only reachable from this machine
